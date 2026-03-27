@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PlaceTrack</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <h2>⚡ PlaceTrack</h2>
+        <a onclick="showDashboard()">Dashboard</a>
+        <a onclick="loadCompanies()">Companies</a>
+        <a onclick="loadApplications()">Applications</a>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+
+        <!-- LOGIN -->
+        <div id="login-section" class="center">
+            <div class="glass-card">
+                <h1 class="gradient-text">Welcome back!</h1>
+
+                <input id="login-email" placeholder="Email">
+                <input id="login-password" type="password" placeholder="Password">
+
+                <button onclick="login()">Sign In</button>
+            </div>
+        </div>
+
+        <!-- DASHBOARD -->
+        <div id="dashboard" class="hidden">
+
+            <h1 class="gradient-text">Dashboard</h1>
+
+            <!-- STATS -->
+            <div class="card-grid">
+                <div class="card">12 Applications</div>
+                <div class="card">5 Interviews</div>
+                <div class="card">2 Offers</div>
+            </div>
+
+            <!-- STATIC TABLE (UI DEMO) -->
+            <table class="table">
+                <tr>
+                    <th>Company</th>
+                    <th>Role</th>
+                    <th>Status</th>
+                    <th>Deadline</th>
+                </tr>
+
+                <tr>
+                    <td>Amazon</td>
+                    <td>SDE</td>
+                    <td><span class="badge green">Interview</span></td>
+                    <td>10 Oct</td>
+                </tr>
+
+                <tr>
+                    <td>Google</td>
+                    <td>Intern</td>
+                    <td><span class="badge blue">Applied</span></td>
+                    <td>12 Oct</td>
+                </tr>
+
+                <tr>
+                    <td>Microsoft</td>
+                    <td>Engineer</td>
+                    <td><span class="badge red">Rejected</span></td>
+                    <td>15 Oct</td>
+                </tr>
+            </table>
+
+            <!-- ADMIN PANEL -->
+            <div id="admin-panel" class="hidden">
+                <h3>Add Company</h3>
+
+                <input id="company-name" placeholder="Company Name">
+                <input id="company-role" placeholder="Role">
+                <input id="company-package" placeholder="Package">
+                <input id="company-deadline" type="date">
+                <input id="company-slots" type="number" placeholder="Slots">
+
+                <button onclick="addCompany()">Add Company</button>
+            </div>
+
+            <!-- DYNAMIC DATA -->
+            <div id="companies-list"></div>
+            <div id="applications-list"></div>
+
+            <!-- NOTIFICATION -->
+            <div class="notification" id="notif">
+                🎉 Amazon shortlisted you!
+            </div>
+
+        </div>
+
+        <!-- MESSAGE -->
+        <p id="message"></p>
+
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
